@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a71925">
+  <meta name="description" content="山东大学母校回访离线工作台：学生登记、备课备案、回访计划、台历与总结。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="归鸿">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>归鸿 · 山东大学母校回访</title>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#dashboard" aria-label="归鸿工作台首页">
+        <span class="brand-mark" aria-hidden="true">山</span>
+        <span class="brand-copy">
+          <strong>归鸿</strong>
+          <small>山东大学母校回访</small>
+        </span>
+      </a>
+      <nav id="desktop-nav" class="nav-list"></nav>
+      <div class="sidebar-foot">
+        <div class="offline-pill" id="offline-pill">
+          <span class="status-dot"></span>
+          <span id="network-label">正在检查离线能力</span>
+        </div>
+        <button class="text-button" type="button" data-action="open-qr">扫码打开 / 安装</button>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="page-eyebrow">工作台</p>
+          <h1 id="page-title">回访总览</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" type="button" data-action="open-search" aria-label="全局搜索" title="搜索">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          </button>
+          <button class="primary-button compact" type="button" data-action="quick-add">
+            <span aria-hidden="true">＋</span><span class="button-label">新建记录</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="content" tabindex="-1"></main>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="移动端导航"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">此应用需要启用 JavaScript 才能离线登记与查看回访记录。</div>
+  </noscript>
+  <script src="./vendor/qrcode.min.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
